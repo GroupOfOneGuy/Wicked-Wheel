@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://d14jbawae5ns"]
+
+[ext_resource type="Texture2D" uid="uid://86jfnledeshw" path="res://Assets/Sprites/Gabriel_Idle.png" id="1_gmk4g"]
+[ext_resource type="Script" uid="uid://2phpm1gynkp8" path="res://gabriel.gd" id="2_1t6xy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gmk4g"]
+atlas = ExtResource("1_gmk4g")
+region = Rect2(0, 0, 640, 1037)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1t6xy"]
+atlas = ExtResource("1_gmk4g")
+region = Rect2(640, 0, 640, 1037)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p0duq"]
+atlas = ExtResource("1_gmk4g")
+region = Rect2(1280, 0, 640, 1037)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sx2sw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gmk4g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1t6xy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p0duq")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_cybma"]
+radius = 228.0
+height = 780.0
+
+[node name="Gabriel" type="AnimatedSprite2D" unique_id=123785592 groups=["Enemies"]]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_sx2sw")
+animation = &"Idle"
+autoplay = "Idle"
+frame_progress = 0.61102545
+script = ExtResource("2_1t6xy")
+
+[node name="Grace Timer" type="Timer" parent="." unique_id=272519581]
+one_shot = true
+autostart = true
+
+[node name="Attack Timer" type="Timer" parent="." unique_id=725673807]
+one_shot = true
+
+[node name="Circle Attack Timer" type="Timer" parent="." unique_id=811654611]
+one_shot = true
+
+[node name="Direct Attack Timer" type="Timer" parent="." unique_id=1939848339]
+one_shot = true
+
+[node name="Section Attack Timer" type="Timer" parent="." unique_id=1747086135]
+one_shot = true
+
+[node name="Fireball Attack Timer" type="Timer" parent="." unique_id=22366883]
+one_shot = true
+
+[node name="Fireball Fury Timer" type="Timer" parent="." unique_id=955060645]
+one_shot = true
+
+[node name="Ice Shard Attack Timer" type="Timer" parent="." unique_id=1363914223]
+one_shot = true
+
+[node name="Area" type="Area2D" parent="." unique_id=998491484]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area" unique_id=1257538043]
+shape = SubResource("CapsuleShape2D_cybma")
+
+[node name="Health" type="Label" parent="." unique_id=468036303]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -644.0
+offset_top = -662.0
+offset_right = 3.0
+offset_bottom = -525.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 100
+text = "Health/10000"
+
+[connection signal="timeout" from="Grace Timer" to="." method="_on_grace_timer_timeout"]
+[connection signal="timeout" from="Attack Timer" to="." method="_on_attack_timer_timeout"]
+[connection signal="timeout" from="Circle Attack Timer" to="." method="_on_circle_attack_timer_timeout"]
+[connection signal="timeout" from="Direct Attack Timer" to="." method="_on_direct_attack_timer_timeout"]
+[connection signal="timeout" from="Section Attack Timer" to="." method="_on_section_attack_timer_timeout"]
+[connection signal="timeout" from="Fireball Attack Timer" to="." method="_on_fireball_attack_timer_timeout"]
+[connection signal="timeout" from="Fireball Fury Timer" to="." method="_on_fireball_fury_timer_timeout"]
+[connection signal="timeout" from="Ice Shard Attack Timer" to="." method="_on_ice_shard_attack_timer_timeout"]
+[connection signal="area_entered" from="Area" to="." method="_on_area_area_entered"]
+[connection signal="area_exited" from="Area" to="." method="_on_area_area_exited"]

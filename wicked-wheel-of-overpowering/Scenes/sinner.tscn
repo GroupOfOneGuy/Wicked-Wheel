@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://cao1d1xqpdheg"]
+
+[ext_resource type="Script" uid="uid://dnm7mwpc2hw2y" path="res://Scripts/Enemies/sinner.gd" id="1_6u2br"]
+[ext_resource type="Texture2D" uid="uid://b8rvvxrwshswa" path="res://Assets/Sprites/Sinner.png" id="2_6u2br"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6j6cj"]
+atlas = ExtResource("2_6u2br")
+region = Rect2(0, 0, 960, 1037)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7m7fu"]
+atlas = ExtResource("2_6u2br")
+region = Rect2(960, 0, 960, 1037)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sx2sw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6j6cj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7m7fu")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_cybma"]
+radius = 40.0
+height = 138.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6u2br"]
+radius = 43.0
+height = 144.0
+
+[node name="Sinner" type="CharacterBody2D" unique_id=295895486 groups=["Enemies"]]
+script = ExtResource("1_6u2br")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1894882612 groups=["Enemies"]]
+position = Vector2(-4.0000005, 0.9999999)
+scale = Vector2(0.2, 0.2)
+sprite_frames = SubResource("SpriteFrames_sx2sw")
+animation = &"Idle"
+autoplay = "Idle"
+frame_progress = 0.6934616
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=475999374 groups=["Enemies"]]
+shape = SubResource("CapsuleShape2D_cybma")
+
+[node name="Area" type="Area2D" parent="." unique_id=795532497 groups=["Enemies"]]
+
+[node name="Area Collision" type="CollisionShape2D" parent="Area" unique_id=1144554311 groups=["Enemies"]]
+shape = SubResource("CapsuleShape2D_6u2br")
+
+[node name="Health" type="Label" parent="." unique_id=947874234 groups=["Enemies"]]
+top_level = true
+offset_left = -43.0
+offset_top = -107.0
+offset_right = 43.0
+offset_bottom = -84.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Health/100"
+metadata/_edit_use_anchors_ = true
+
+[node name="Attack Timer" type="Timer" parent="." unique_id=910194549 groups=["Enemies"]]
+wait_time = 0.25
+autostart = true
+
+[connection signal="area_entered" from="Area" to="." method="_on_area_area_entered"]
+[connection signal="area_exited" from="Area" to="." method="_on_area_area_exited"]
+[connection signal="body_entered" from="Area" to="." method="_on_area_body_entered"]
+[connection signal="timeout" from="Attack Timer" to="." method="_on_attack_timer_timeout"]

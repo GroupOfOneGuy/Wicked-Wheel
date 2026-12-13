@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://btfew73pjj3n5"]
+
+[ext_resource type="Texture2D" uid="uid://bft8k8c4cwsnb" path="res://Assets/Sprites/Ice Barrier.png" id="1_0dhp0"]
+[ext_resource type="Script" uid="uid://c6rwrldwv17gf" path="res://Scripts/Things/ice.gd" id="1_ctxek"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sx2sw"]
+atlas = ExtResource("1_0dhp0")
+region = Rect2(838.0937, 309.70343, 202.31207, 186.74948)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ctxek"]
+size = Vector2(202, 186)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6u2br"]
+size = Vector2(220, 205)
+
+[node name="Ice" type="StaticBody2D" unique_id=1240401318 groups=["Ice", "Wall"]]
+scale = Vector2(0.15, 0.15)
+script = ExtResource("1_ctxek")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=335489771 groups=["Ice"]]
+texture = SubResource("AtlasTexture_sx2sw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=276307404 groups=["Ice"]]
+shape = SubResource("RectangleShape2D_ctxek")
+
+[node name="Area" type="Area2D" parent="." unique_id=2063272050 groups=["Ice"]]
+scale = Vector2(1.5, 1.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area" unique_id=1630844476 groups=["Ice"]]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_6u2br")
+
+[connection signal="area_entered" from="Area" to="." method="_on_area_area_entered"]

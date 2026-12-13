@@ -1,0 +1,346 @@
+[gd_scene format=3 uid="uid://q4ts7a4rft0t"]
+
+[ext_resource type="Script" uid="uid://dysmms2sxttt0" path="res://Scripts/wwoo.gd" id="1_lfuye"]
+[ext_resource type="Texture2D" uid="uid://hglwbgvvlxse" path="res://Assets/Sprites/boged eolhim.png" id="2_lfuye"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lfuye"]
+atlas = ExtResource("2_lfuye")
+region = Rect2(0, 0, 960, 518)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_12k6w"]
+atlas = ExtResource("2_lfuye")
+region = Rect2(1110, 0, 810, 518)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cmk2m"]
+atlas = ExtResource("2_lfuye")
+region = Rect2(20, 618, 950, 418)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sx2sw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lfuye")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_12k6w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cmk2m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_12k6w")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sx2sw"]
+radius = 6.0827627
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cybma"]
+radius = 5.0
+
+[sub_resource type="Animation" id="Animation_lfuye"]
+resource_name = "Green"
+length = 0.33333334
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimationPlayer/Green:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0, 1, 0, 0), Color(0, 1, 0, 0.29411766), Color(0, 1, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_12k6w"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimationPlayer/Green:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 1, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimationPlayer/Red:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_cmk2m"]
+resource_name = "Red"
+length = 0.3333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimationPlayer/Red:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.3333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 0, 0, 0), Color(1, 0, 0, 0.5176471), Color(1, 0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_mq2r4"]
+_data = {
+&"Green": SubResource("Animation_lfuye"),
+&"RESET": SubResource("Animation_12k6w"),
+&"Red": SubResource("Animation_cmk2m")
+}
+
+[node name="WWOO" type="CharacterBody2D" unique_id=912058435]
+top_level = true
+script = ExtResource("1_lfuye")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=910966712]
+position = Vector2(2.9999998, 0.8999994)
+scale = Vector2(0.1, 0.1)
+sprite_frames = SubResource("SpriteFrames_sx2sw")
+animation = &"Idle"
+autoplay = "Idle"
+frame_progress = 0.95274085
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=876649876]
+position = Vector2(0, -0.10000038)
+shape = SubResource("CircleShape2D_sx2sw")
+
+[node name="Camera" type="Camera2D" parent="." unique_id=2093534035]
+limit_enabled = false
+position_smoothing_enabled = true
+
+[node name="Health" type="Label" parent="." unique_id=401081389]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -64.0
+offset_top = -67.0
+offset_right = 64.0
+offset_bottom = -26.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 16
+text = "Health/1000"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Death Screen" type="CanvasLayer" parent="." unique_id=1547159103]
+process_mode = 3
+visible = false
+
+[node name="Control" type="Control" parent="Death Screen" unique_id=920356146]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="Death Screen/Control" unique_id=1547289760]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="You Died" type="Label" parent="Death Screen/Control" unique_id=1555667672]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -217.5
+offset_top = 59.0
+offset_right = 217.5
+offset_bottom = 196.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 100
+text = "You Died"
+
+[node name="Restart" type="Button" parent="Death Screen/Control" unique_id=1757376646]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 93.0
+offset_top = -66.0
+offset_right = 493.0
+offset_bottom = 66.0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 90
+text = "Respawn"
+
+[node name="Main Menu" type="Button" parent="Death Screen/Control" unique_id=315380667]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -565.0
+offset_top = -66.0
+offset_right = -67.0
+offset_bottom = 66.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 90
+text = "Main Menu"
+
+[node name="Pause Screen" type="CanvasLayer" parent="." unique_id=599695243]
+process_mode = 3
+visible = false
+
+[node name="Control" type="Control" parent="Pause Screen" unique_id=274428144]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="Pause Screen/Control" unique_id=670404399]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Paused" type="Label" parent="Pause Screen/Control" unique_id=1750250454]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -175.0
+offset_top = 30.0
+offset_right = 177.0
+offset_bottom = 167.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 100
+text = "Paused"
+
+[node name="Restart" type="Button" parent="Pause Screen/Control" unique_id=1339228476]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 65.0
+offset_top = -66.0
+offset_right = 358.0
+offset_bottom = 61.0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 60
+text = "Restart"
+
+[node name="Resume" type="Button" parent="Pause Screen/Control" unique_id=495808617]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -166.0
+offset_top = -63.0
+offset_right = 127.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 60
+text = "Resume"
+
+[node name="Main Menu" type="Button" parent="Pause Screen/Control" unique_id=922349310]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -391.0
+offset_top = -63.0
+offset_right = -29.0
+offset_bottom = 64.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 60
+text = "Main Menu"
+
+[node name="WWOO Area" type="Area2D" parent="." unique_id=849715655]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WWOO Area" unique_id=904243597]
+shape = SubResource("CircleShape2D_cybma")
+
+[node name="Screen Effects" type="CanvasLayer" parent="." unique_id=2100596049]
+process_mode = 3
+
+[node name="Control" type="Control" parent="Screen Effects" unique_id=1576157639]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Screen Effects/Control" unique_id=1261022288]
+libraries/ = SubResource("AnimationLibrary_mq2r4")
+
+[node name="Green" type="ColorRect" parent="Screen Effects/Control/AnimationPlayer" unique_id=1396871855]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 1, 0, 0)
+
+[node name="Red" type="ColorRect" parent="Screen Effects/Control/AnimationPlayer" unique_id=30934921]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0, 0, 0)
+
+[node name="Speed Heal Timer" type="Timer" parent="." unique_id=908229820]
+wait_time = 5.0
+one_shot = true
+
+[node name="Spear Volley Timer" type="Timer" parent="." unique_id=1385974352]
+wait_time = 0.25
+
+[node name="Time Stop Timer" type="Timer" parent="." unique_id=328481895]
+process_mode = 3
+one_shot = true
+
+[connection signal="pressed" from="Death Screen/Control/Restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="Death Screen/Control/Main Menu" to="." method="_on_main_menu_pressed"]
+[connection signal="pressed" from="Pause Screen/Control/Restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="Pause Screen/Control/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="Pause Screen/Control/Main Menu" to="." method="_on_main_menu_pressed"]
+[connection signal="area_entered" from="WWOO Area" to="." method="_on_wwoo_area_area_entered"]
+[connection signal="area_exited" from="WWOO Area" to="." method="_on_wwoo_area_area_exited"]
+[connection signal="body_entered" from="WWOO Area" to="." method="_on_wwoo_area_body_entered"]
+[connection signal="body_exited" from="WWOO Area" to="." method="_on_wwoo_area_body_exited"]
+[connection signal="animation_finished" from="Screen Effects/Control/AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+[connection signal="timeout" from="Speed Heal Timer" to="." method="_on_speed_heal_timer_timeout"]
+[connection signal="timeout" from="Spear Volley Timer" to="." method="_on_spear_volley_timer_timeout"]
+[connection signal="timeout" from="Time Stop Timer" to="." method="_on_time_stop_timer_timeout"]

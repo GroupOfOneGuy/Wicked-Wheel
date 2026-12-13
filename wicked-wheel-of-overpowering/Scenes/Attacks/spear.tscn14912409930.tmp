@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cwqfeumqtrkg8"]
+
+[ext_resource type="Texture2D" uid="uid://dgwv0ycl7lk6p" path="res://icon.svg" id="1_t4hi4"]
+[ext_resource type="Script" uid="uid://4immj1b3kfbq" path="res://Scripts/Attacks/spear.gd" id="1_vyjgk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sx2sw"]
+size = Vector2(30, 119)
+
+[node name="Spear" type="Area2D" unique_id=206380771 groups=["Attacks"]]
+top_level = true
+script = ExtResource("1_vyjgk")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=824942755]
+position = Vector2(-1.9073486e-06, 0)
+scale = Vector2(0.28125, 1)
+texture = ExtResource("1_t4hi4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1683449272]
+shape = SubResource("RectangleShape2D_sx2sw")

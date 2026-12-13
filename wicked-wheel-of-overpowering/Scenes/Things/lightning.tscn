@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://kaue21w7itda"]
+
+[ext_resource type="Script" uid="uid://o3v4clw5igwc" path="res://Scripts/Things/lightning.gd" id="1_7xhvl"]
+[ext_resource type="Texture2D" uid="uid://cyhs8831p3p1o" path="res://Assets/Sprites/Lightning.png" id="1_budub"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sx2sw"]
+atlas = ExtResource("1_budub")
+region = Rect2(609.8443, 63.297867, 710.6855, 912.99756)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7xhvl"]
+radius = 55.0
+height = 168.0
+
+[node name="Lightning" type="Area2D" unique_id=1377364901 groups=["Lightnings"]]
+top_level = true
+scale = Vector2(0.4, 0.4)
+script = ExtResource("1_7xhvl")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2059794223 groups=["Lightnings"]]
+scale = Vector2(0.2, 0.2)
+texture = SubResource("AtlasTexture_sx2sw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=701074371 groups=["Lightnings"]]
+shape = SubResource("CapsuleShape2D_7xhvl")
+
+[node name="Death Timer" type="Timer" parent="." unique_id=2047785695]
+wait_time = 10.0
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Death Timer" to="." method="_on_death_timer_timeout"]

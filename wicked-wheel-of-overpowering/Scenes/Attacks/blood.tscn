@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://cdikkvb0jw02s"]
+
+[ext_resource type="Script" uid="uid://7eq5nyuriuke" path="res://Scripts/Attacks/blood.gd" id="1_7odxi"]
+[ext_resource type="Texture2D" uid="uid://bflrfh83o1oiw" path="res://Assets/Sprites/Blood.png" id="1_hcois"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sx2sw"]
+atlas = ExtResource("1_hcois")
+region = Rect2(705.8064, 0, 459.3518, 1037)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7odxi"]
+radius = 239.99997
+height = 879.99994
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_sx2sw"]
+radius = 559.99994
+height = 1719.9999
+
+[node name="Blood" type="Area2D" unique_id=802524090 groups=["Blood", "Enemy Attack"]]
+top_level = true
+scale = Vector2(0.05, 0.05)
+script = ExtResource("1_7odxi")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=230683692 groups=["Blood"]]
+position = Vector2(9.999999, -49.999996)
+texture = SubResource("AtlasTexture_sx2sw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2006639613 groups=["Blood"]]
+shape = SubResource("CapsuleShape2D_7odxi")
+
+[node name="Heal Area" type="Area2D" parent="." unique_id=1617328327 groups=["Enemy Attack", "Heal Areas"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Heal Area" unique_id=512721649 groups=["Enemy Attack", "Heal Areas"]]
+shape = SubResource("CapsuleShape2D_sx2sw")
+
+[node name="Death Timer" type="Timer" parent="." unique_id=1006719007]
+wait_time = 10.0
+one_shot = true
+autostart = true
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="timeout" from="Death Timer" to="." method="_on_death_timer_timeout"]

@@ -1,0 +1,136 @@
+[gd_scene format=3 uid="uid://ciohiy47p3y0q"]
+
+[ext_resource type="Script" uid="uid://dqv7fjoeoe32c" path="res://Scripts/Levels/tutorial.gd" id="1_302wg"]
+[ext_resource type="PackedScene" uid="uid://q4ts7a4rft0t" path="res://Scenes/wwoo.tscn" id="1_e3iji"]
+[ext_resource type="Texture2D" uid="uid://dgwv0ycl7lk6p" path="res://icon.svg" id="2_eqxtb"]
+[ext_resource type="PackedScene" uid="uid://cnrpa14he27hd" path="res://Scenes/UI/Background.tscn" id="3_l7elp"]
+[ext_resource type="Texture2D" uid="uid://dbssujhoowatv" path="res://Assets/Sprites/Azazel_Idle.png" id="4_fenkg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_302wg"]
+atlas = ExtResource("4_fenkg")
+region = Rect2(0, 0, 640, 1037)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idsh5"]
+atlas = ExtResource("4_fenkg")
+region = Rect2(640, 0, 640, 1037)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mhlsa"]
+atlas = ExtResource("4_fenkg")
+region = Rect2(1280, 0, 640, 1037)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l2k66"]
+atlas = ExtResource("4_fenkg")
+region = Rect2(640, 0, 640, 1037)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sx2sw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_302wg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_idsh5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mhlsa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l2k66")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sx2sw"]
+size = Vector2(591, 116)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cybma"]
+size = Vector2(7.7, 12.6)
+
+[node name="Tutorial" type="Node2D" unique_id=1259720327]
+script = ExtResource("1_302wg")
+
+[node name="Background" parent="." unique_id=1559296364 instance=ExtResource("3_l7elp")]
+
+[node name="Azazel Tutorial Sprite" type="AnimatedSprite2D" parent="." unique_id=1085066351]
+position = Vector2(-259, -374)
+scale = Vector2(0.25, 0.25)
+sprite_frames = SubResource("SpriteFrames_sx2sw")
+animation = &"Idle"
+autoplay = "Idle"
+frame_progress = 0.45880008
+
+[node name="WWOO" parent="." unique_id=912058435 instance=ExtResource("1_e3iji")]
+position = Vector2(-247, 99)
+
+[node name="RigidBody2D" type="StaticBody2D" parent="." unique_id=1969653213]
+position = Vector2(17, 419)
+
+[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D" unique_id=1411941632]
+position = Vector2(0.5, 0)
+scale = Vector2(4.6796875, 1)
+texture = ExtResource("2_eqxtb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=1975872655]
+position = Vector2(0.5, 0)
+shape = SubResource("RectangleShape2D_sx2sw")
+
+[node name="First Trigger" type="Area2D" parent="." unique_id=37561230]
+position = Vector2(-242, -393)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="First Trigger" unique_id=618413137]
+position = Vector2(-13, 23)
+scale = Vector2(20, 20)
+shape = SubResource("RectangleShape2D_cybma")
+
+[node name="Label" type="Node" parent="." unique_id=270832201]
+
+[node name="Up Here" type="Label" parent="Label" unique_id=1345469328]
+offset_left = -370.0
+offset_top = -196.0
+offset_right = -102.0
+offset_bottom = -95.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Up Here
+You Can Fly With [Space],8,[Shift],P"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="My Name" type="Label" parent="Label" unique_id=1886299332]
+visible = false
+offset_left = -479.0
+offset_top = -569.0
+offset_right = -6.0
+offset_bottom = -494.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "My Name Is Azazel
+I'll Show You How To Defend Yourself"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="I\'ll Teach" type="Label" parent="Label" unique_id=1611324374]
+visible = false
+offset_left = -454.0
+offset_top = -563.0
+offset_right = -20.0
+offset_bottom = -514.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Press W To Dash
+ And R To Throw A Spear"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Great! Now" type="Label" parent="Label" unique_id=1103924620]
+visible = false
+offset_left = -440.0
+offset_top = -577.0
+offset_right = -40.0
+offset_bottom = -502.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Great! Now Play Around With All The Other Keys And Ill Remove Your Imortality And Give You A Challenge When You Approach Me Again"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[connection signal="body_entered" from="First Trigger" to="." method="_on_first_trigger_body_entered"]

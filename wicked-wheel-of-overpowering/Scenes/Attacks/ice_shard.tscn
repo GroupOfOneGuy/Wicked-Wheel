@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://cvtny5qe4bmxc"]
+
+[ext_resource type="Script" uid="uid://dmecnyamd3tkp" path="res://Scripts/Attacks/ice_shard.gd" id="1_cppmd"]
+[ext_resource type="Texture2D" uid="uid://bdp3p8rfskgib" path="res://Assets/Sprites/Ice Shard.png" id="1_jcfvf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sx2sw"]
+atlas = ExtResource("1_jcfvf")
+region = Rect2(883.46594, 116.81207, 324.2179, 578.4047)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_cybma"]
+height = 46.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_sx2sw"]
+radius = 16.0
+height = 62.0
+
+[node name="Ice Shard" type="Area2D" unique_id=1691162541 groups=["Ice"]]
+top_level = true
+script = ExtResource("1_cppmd")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1283387996 groups=["Ice"]]
+position = Vector2(-1.9999999, 0)
+scale = Vector2(0.1, 0.1)
+texture = SubResource("AtlasTexture_sx2sw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=787444089 groups=["Ice"]]
+shape = SubResource("CapsuleShape2D_cybma")
+
+[node name="Death Timer" type="Timer" parent="." unique_id=541640423 groups=["Ice"]]
+wait_time = 10.0
+autostart = true
+
+[node name="Area" type="Area2D" parent="." unique_id=1816257462 groups=["Heal Areas"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area" unique_id=479653524 groups=["Heal Areas"]]
+shape = SubResource("CapsuleShape2D_sx2sw")
+
+[connection signal="timeout" from="Death Timer" to="." method="_on_death_timer_timeout"]

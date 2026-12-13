@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://dw7m8glnmc4ns"]
+
+[ext_resource type="Script" uid="uid://dwyjxt5uu6kwk" path="res://Scripts/Attacks/fireball.gd" id="1_5apmx"]
+[ext_resource type="Texture2D" uid="uid://btc41c4cnrstn" path="res://Assets/Sprites/Fireball.png" id="2_dx42h"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sx2sw"]
+atlas = ExtResource("2_dx42h")
+region = Rect2(536.22504, 44.09323, 902.2391, 942.2324)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cybma"]
+radius = 396.2146
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sx2sw"]
+radius = 540.0925
+
+[node name="Fireball" type="Area2D" unique_id=2098979080 groups=["Fireballs"]]
+top_level = true
+scale = Vector2(0.1, 0.1)
+script = ExtResource("1_5apmx")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=464596209 groups=["Fireballs"]]
+texture = SubResource("AtlasTexture_sx2sw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=222287247 groups=["Fireballs"]]
+shape = SubResource("CircleShape2D_cybma")
+
+[node name="Death Timer" type="Timer" parent="." unique_id=1480378896]
+wait_time = 10.0
+one_shot = true
+autostart = true
+
+[node name="Heal Area" type="Area2D" parent="." unique_id=1284853939 groups=["Heal Areas"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Heal Area" unique_id=124027402 groups=["Heal Areas"]]
+shape = SubResource("CircleShape2D_sx2sw")
+
+[connection signal="timeout" from="Death Timer" to="." method="_on_death_timer_timeout"]

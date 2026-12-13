@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://bdx4x25r08cee"]
+
+[ext_resource type="Script" uid="uid://v7bhnygaact3" path="res://Scripts/Things/lightning_water.gd" id="1_idrf5"]
+[ext_resource type="Texture2D" uid="uid://dvo8ngrfbhhcn" path="res://Assets/Sprites/Electrified Water.png" id="1_uvsdn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idrf5"]
+atlas = ExtResource("1_uvsdn")
+region = Rect2(579.94116, 145.63895, 695.12305, 695.12317)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_h16wu"]
+radius = 160.31218
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_uvsdn"]
+radius = 57.008766
+
+[node name="Lightning Water" type="Area2D" unique_id=1244252245 groups=["Electric", "Waters"]]
+scale = Vector2(0.2, 0.2)
+script = ExtResource("1_idrf5")
+
+[node name="Lightning" type="Sprite2D" parent="." unique_id=1267707618 groups=["Electric", "Waters"]]
+scale = Vector2(0.2, 0.2)
+texture = SubResource("AtlasTexture_idrf5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1758195464 groups=["Electric", "Waters"]]
+shape = SubResource("CircleShape2D_h16wu")
+
+[node name="Water Area" type="Area2D" parent="." unique_id=2033568735 groups=["Water Areas", "Waters"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Water Area" unique_id=812797438 groups=["Water Areas", "Waters"]]
+shape = SubResource("CircleShape2D_uvsdn")
+
+[node name="Timer" type="Timer" parent="." unique_id=629234054]
+wait_time = 3.0
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
